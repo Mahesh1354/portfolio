@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Viewport optimization for all devices -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <!-- Favicon - complete set for all platforms -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Primary Meta Tags - SEO optimized -->
+    <title>Mahesh Swami | Full Stack Developer & Intern</title>
+    <meta name="title" content="Mahesh Swami | Full Stack Developer & Intern" />
+    <meta
+      name="description"
+      content="Computer Science student & aspiring Full Stack Developer with 8+ projects. Seeking internship opportunities in Mumbai/Pune."
+    />
+    <meta name="keywords" content="Full Stack Developer, React, Java, Spring Boot, Internship, Mumbai, Pune, Portfolio" />
+    <meta name="author" content="Mahesh Swami" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    <link rel="canonical" href="https://maheshswami.vercel.app" />
+
+    <!-- Open Graph / Facebook - Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maheshswami.vercel.app" />
+    <meta property="og:title" content="Mahesh Swami | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Computer Science student & aspiring Full Stack Developer with 8+ projects. Seeking internship opportunities."
+    />
+    <meta property="og:image" content="https://maheshswami.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Mahesh Swami Portfolio" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://maheshswami.vercel.app" />
+    <meta property="twitter:title" content="Mahesh Swami | Full Stack Developer" />
+    <meta
+      property="twitter:description"
+      content="Computer Science student & aspiring Full Stack Developer with 8+ projects. Seeking internship opportunities."
+    />
+    <meta property="twitter:image" content="https://maheshswami.vercel.app/og-image.jpg" />
+    <meta property="twitter:site" content="@MaheshS90384331" />
+    <meta property="twitter:creator" content="@MaheshS90384331" />
+
+    <!-- Additional meta tags for better SEO -->
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Preconnect to external domains - performance optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://formspree.io" />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+
+    <!-- DNS prefetch for faster domain resolution -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://formspree.io" />
+
+    <!-- Fonts - loaded normally, not preloaded to avoid warnings -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme detection script (runs before paint) - prevents FOUC -->
+    <script>
+      (function() {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          
+          if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+          
+          // Add class to indicate JS is enabled
+          document.documentElement.classList.add("js-enabled");
+        } catch (e) {
+          console.error("Theme detection failed:", e);
+        }
+      })();
+    </script>
+
+    <!-- Preload critical styles to prevent FOUC -->
+    <style>
+      /* Minimal critical CSS to prevent FOUC and ensure first paint is correct */
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background-color: #ffffff;
+        color: #0f172a;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      .dark body {
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+      
+      #root {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      /* Hide content until JS loads (but show loading placeholder) */
+      .js-enabled #root {
+        display: flex;
+      }
+      
+      /* Accessibility - respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Accessible noscript fallback -->
+    <noscript>
+      <div 
+        role="alert" 
+        aria-live="assertive"
+        style="
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: #0f172a;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 9999;
+          padding: 2rem;
+          text-align: center;
+        "
+      >
+        <div>
+          <h1 style="font-size: 2rem; margin-bottom: 1rem; color: #3b82f6;">
+            JavaScript Required
+          </h1>
+          <p style="margin-bottom: 1.5rem; max-width: 600px;">
+            This portfolio uses React to provide an interactive experience. 
+            Please enable JavaScript in your browser settings to view the content.
+          </p>
+          <a 
+            href="https://www.enable-javascript.com/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            style="
+              display: inline-block;
+              padding: 0.75rem 1.5rem;
+              background: #3b82f6;
+              color: white;
+              text-decoration: none;
+              border-radius: 0.5rem;
+              font-weight: 500;
+            "
+          >
+            Learn how to enable JavaScript
+          </a>
+        </div>
+      </div>
+    </noscript>
+
+    <!-- Root element for React -->
+    <div id="root"></div>
+
+    <!-- Accessible loading placeholder - removed when React mounts -->
+    <div 
+      id="loading-placeholder" 
+      role="status" 
+      aria-live="polite" 
+      aria-label="Loading portfolio content"
+      style="
+        position: fixed;
+        inset: 0;
+        background: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        transition: opacity 0.3s ease-out;
+      "
+    >
+      <div style="text-align: center; color: white">
+        <div 
+          style="
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+          " 
+          aria-hidden="true"
+        ></div>
+        <p style="font-size: 14px; opacity: 0.9; margin: 0;">Loading portfolio...</p>
+        <p style="font-size: 12px; opacity: 0.6; margin-top: 8px;">Mahesh Swami • Full Stack Developer</p>
+      </div>
+      <style>
+        @keyframes spin { 
+          to { transform: rotate(360deg); } 
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [style*="animation: spin"] {
+            animation: none !important;
+            border-top-color: rgba(255, 255, 255, 0.5);
+          }
+        }
+      </style>
+    </div>
+
+    <!-- Script to remove placeholder when React mounts -->
+    <script>
+      // Remove loading placeholder function
+      window.removeLoadingPlaceholder = function() {
+        const placeholder = document.getElementById('loading-placeholder');
+        if (placeholder) {
+          placeholder.style.opacity = '0';
+          setTimeout(function() {
+            if (placeholder && placeholder.parentNode) {
+              placeholder.parentNode.removeChild(placeholder);
+            }
+          }, 300);
+        }
+      };
+
+      // Fallback: remove after 3 seconds max (prevents infinite loading)
+      setTimeout(window.removeLoadingPlaceholder, 3000);
+
+      // Register service worker for offline support (optional)
+      if ('serviceWorker' in navigator && window.location.hostname !== 'localhost') {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').catch(function(error) {
+            console.log('ServiceWorker registration failed:', error);
+          });
+        });
+      }
+    </script>
+
+    <!-- Load React app -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

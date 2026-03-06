@@ -1,0 +1,622 @@
+/* 
+  App.css - Consolidated and optimized styles
+  This file contains only additional styles not covered by Tailwind or index.css
+*/
+
+/* ==========================================================================
+   Performance & Accessibility
+   ========================================================================== */
+
+/* Hardware acceleration for smooth animations */
+.animate-hardware {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Improve font rendering */
+.optimize-legibility {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Custom Components & Utilities
+   ========================================================================== */
+
+/* Glass morphism effects with fallback */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-morphism {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient borders */
+.gradient-border {
+  position: relative;
+  border-radius: 0.5rem;
+  background: linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-400)))
+      border-box;
+  border: 2px solid transparent;
+}
+
+/* Card hover effects */
+.card-hover-effect {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
+}
+
+/* Text gradient animations */
+.animated-gradient-text {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--primary)),
+    hsl(var(--primary-400)),
+    hsl(var(--primary-600)),
+    hsl(var(--primary-400)),
+    hsl(var(--primary))
+  );
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* ==========================================================================
+   Loading & Skeleton States
+   ========================================================================== */
+
+/* Advanced skeleton loading */
+.skeleton-wave {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--secondary)) 25%,
+    color-mix(in srgb, hsl(var(--secondary)) 70%, transparent) 50%,
+    hsl(var(--secondary)) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-wave {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Content fade-in for progressive loading */
+.content-fade-in {
+  animation: content-fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes content-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Interactive Elements
+   ========================================================================== */
+
+/* Button press effect */
+.btn-press-effect {
+  transition: transform 0.1s ease;
+}
+
+.btn-press-effect:active {
+  transform: scale(0.95);
+}
+
+/* Ripple effect for buttons */
+.ripple-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.ripple-effect:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+/* ==========================================================================
+   Typography Enhancements
+   ========================================================================== */
+
+/* Text shadow for better readability */
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-md {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Text balance for better typography */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Layout & Spacing
+   ========================================================================== */
+
+/* Container with max-width constraints */
+.container-responsive {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@container (min-width: 640px) {
+  .container-responsive {
+    max-width: 640px;
+  }
+}
+
+@container (min-width: 768px) {
+  .container-responsive {
+    max-width: 768px;
+  }
+}
+
+@container (min-width: 1024px) {
+  .container-responsive {
+    max-width: 1024px;
+  }
+}
+
+@container (min-width: 1280px) {
+  .container-responsive {
+    max-width: 1280px;
+  }
+}
+
+/* Aspect ratio containers */
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+/* ==========================================================================
+   Scroll & Motion
+   ========================================================================== */
+
+/* Custom scroll snap */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+}
+
+.scroll-snap-y {
+  scroll-snap-type: y proximity;
+}
+
+.scroll-snap-start {
+  scroll-snap-align: start;
+}
+
+.scroll-snap-center {
+  scroll-snap-align: center;
+}
+
+/* Parallax effect */
+.parallax-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Form & Input Styling
+   ========================================================================== */
+
+/* Modern form inputs */
+.form-input-modern {
+  transition: all 0.2s ease;
+  border: 2px solid hsl(var(--border));
+  background: hsl(var(--background));
+}
+
+.form-input-modern:focus {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+  background: hsl(var(--background));
+}
+
+.form-input-modern:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Input with icon */
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon input {
+  padding-left: 3rem;
+}
+
+.input-with-icon .icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+}
+
+/* ==========================================================================
+   Grid & Layout Utilities
+   ========================================================================== */
+
+/* Masonry grid for projects */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+@container (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@container (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+/* Grid with auto-fit */
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Visibility & State
+   ========================================================================== */
+
+/* Visibility transitions */
+.visibility-transition {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.visibility-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.visibility-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Tooltip styling */
+.tooltip {
+  position: relative;
+}
+
+.tooltip:hover::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 0.75rem;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  z-index: 50;
+  margin-bottom: 0.5rem;
+}
+
+.tooltip:hover::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: hsl(var(--foreground));
+  margin-bottom: -5px;
+}
+
+/* ==========================================================================
+   Print Optimization
+   ========================================================================== */
+
+@media print {
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+
+  .print-force-break {
+    break-before: page;
+  }
+
+  .print-no-break {
+    break-inside: avoid-page;
+  }
+
+  /* Ensure URLs are visible in print */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Hide interactive elements in print */
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode Specific
+   ========================================================================== */
+
+.dark {
+  /* Enhance dark mode shadows */
+  .shadow-depth-1 {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .shadow-depth-2 {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .shadow-depth-3 {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ==========================================================================
+   Performance Optimizations
+   ========================================================================== */
+
+/* Will-change for performance */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-contents {
+  will-change: contents;
+}
+
+/* Contain for performance */
+.contain-layout {
+  contain: layout;
+}
+
+.contain-paint {
+  contain: paint;
+}
+
+.contain-content {
+  contain: content;
+}
+
+.contain-strict {
+  contain: strict;
+}
+
+/* ==========================================================================
+   Responsive Helpers
+   ========================================================================== */
+
+/* Show/hide based on container size */
+@container (max-width: 639px) {
+  .show-below-sm {
+    display: block;
+  }
+
+  .hide-below-sm {
+    display: none;
+  }
+}
+
+@container (min-width: 640px) {
+  .show-above-sm {
+    display: block;
+  }
+
+  .hide-above-sm {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Animation Utilities
+   ========================================================================== */
+
+/* Stagger animations */
+.stagger-children > * {
+  animation: fade-in-up 0.6s ease forwards;
+  opacity: 0;
+}
+
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.stagger-children > *:nth-child(n + 6) {
+  animation-delay: 0.6s;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Custom Scrollbar Variations
+   ========================================================================== */
+
+/* Thin scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Thick scrollbar */
+.scrollbar-thick::-webkit-scrollbar {
+  width: 12px;
+}
+
+/* Rounded scrollbar */
+.scrollbar-rounded::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+}
+
+/* Gradient scrollbar */
+.scrollbar-gradient::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--primary)),
+    hsl(var(--primary-400))
+  );
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+/* Truncate with ellipsis but show on hover */
+.truncate-show-on-hover {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate-show-on-hover:hover {
+  overflow: visible;
+  white-space: normal;
+  background: hsl(var(--background));
+  position: relative;
+  z-index: 10;
+}
+
+/* Line clamp with fade */
+.line-clamp-fade {
+  position: relative;
+  overflow: hidden;
+}
+
+.line-clamp-fade::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  height: 1.5em;
+  background: linear-gradient(to right, transparent, hsl(var(--background)));
+}
+
+/* Responsive text sizing */
+.text-responsive {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.heading-responsive {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
